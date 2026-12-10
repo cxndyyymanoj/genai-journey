@@ -4,10 +4,10 @@ from google import genai
 load_dotenv()
 
 client = genai.Client()
-
+question = input("Ask something: ")
 response = client.models.generate_content(
     model="gemini-3.5-flash",
-    contents="Explain what an API is in two sentences for a beginner.",
+    contents=question,
 )
 
 print(response.text)
